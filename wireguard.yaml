@@ -105,25 +105,91 @@ proxies:
     udp: true
     remote-dns-resolve: true
     dns: [ 1.1.1.1, 8.8.8.8 ]
-proxy-groups:
-  - name: "🚀 节点选择"
-    type: select
-    proxies: ["🔄 自动选择", DIRECT, "WG-500", "WG-2408", "WG-1701", "WG-4500"]
+    proxies:
+  - name: "🇭🇰香港WG-500"
+    type: wireguard
+    private-key: "iI4A7qsgbBGw7Uy8p9KzvCXSvqvB0DsfTakAMeHNfEU="
+    ip: 172.16.0.2
+    peers:
+      - server: 8.35.211.250
+        port: 500
+        public-key: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        reserved: [150, 131, 149]
+        allowed-ips: ['0.0.0.0/0']
+        persistent-keepalive: 25
+    amnezia-wg-option: {jc: 4, jmin: 25, jmax: 51, s1: 0, s2: 0, h1: 1, h2: 2, h3: 3, h4: 4, i1: "<r 2><b 0x81800001000100000000037777770a636c6f7564666c61726503636f6d0000010001c00c0001000100000258000468107b60>"}
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+  - name: "🇭🇰香港WG-2408"
+    type: wireguard
+    private-key: "iI4A7qsgbBGw7Uy8p9KzvCXSvqvB0DsfTakAMeHNfEU="
+    ip: 172.16.0.2
+    peers:
+      - server: 8.35.211.250
+        port: 2408
+        public-key: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        reserved: [150, 131, 149]
+        allowed-ips: ['0.0.0.0/0']
+        persistent-keepalive: 25
+    amnezia-wg-option: {jc: 4, jmin: 25, jmax: 51, s1: 0, s2: 0, h1: 1, h2: 2, h3: 3, h4: 4, i1: "<r 2><b 0x81800001000100000000037777770a636c6f7564666c61726503636f6d0000010001c00c0001000100000258000468107b60>"}
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+  - name: "🇭🇰香港WG-1701"
+    type: wireguard
+    private-key: "iI4A7qsgbBGw7Uy8p9KzvCXSvqvB0DsfTakAMeHNfEU="
+    ip: 172.16.0.2
+    peers:
+      - server: 8.35.211.250
+        port: 1701
+        public-key: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        reserved: [150, 131, 149]
+        allowed-ips: ['0.0.0.0/0']
+        persistent-keepalive: 25
+    amnezia-wg-option: {jc: 4, jmin: 25, jmax: 51, s1: 0, s2: 0, h1: 1, h2: 2, h3: 3, h4: 4, i1: "<r 2><b 0x81800001000100000000037777770a636c6f7564666c61726503636f6d0000010001c00c0001000100000258000468107b60>"}
+    mtu：1280
+    udp：true
+    远程DNS解析：true
+    dns：[ 1.1.1.1, 8.8.8.8 ]
+- 名称： "🇭🇰香港WG-4500"
+    类型：wireguard
+    私钥: "iI4A7qsgbBGw7Uy8p9KzvCXSvqvB0DsfTakAMeHNfEU="
+    IP：172.16.0.2
+    同行：
+- 服务器：8.35.211.250
+        端口：4500
+        公钥: "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo="
+        已预留: [150, 131, 149]
+        允许的IP: ['0.0.0.0/0']
+        persistent-keepalive：25
+    amnezia-wg-option: {jc: 4, jmin: 25, jmax: 51, s1: 0, s2: 0, h1: 1, h2: 2, h3: 3, h4: 4, i1: "<r 2><b 0x81800001000100000000037777770a636c6f7564666c61726503636f6d0000010001c00c0001000100000258000468107b60>"}
+    mtu：1280
+    udp：true
+    远程DNS解析：true
+    dns：[ 1.1.1.1, 8.8.8.8 ]
+代理组
+：
+- 名称："🚀 节点选择"
+    类型：选择
+    
 
-  - name: "🔄 自动选择"
-    type: url-test
-    url: "http://www.gstatic.com/generate_204"
-    interval: 120
-    tolerance: 30
-    proxies: ["WG-500", "WG-2408", "WG-1701", "WG-4500"]
+- 名称："🔄 自动选择"
+    类型：url-test
+    网址: "http://www.gstatic.com/generate_204"
+    间隔：120
+    容差：30
+    代理: ["WG-500", "WG-2408", "WG-1701", "WG-4500"]
 
-rules:
+规则：
   # ---- 去广告（命中即拒绝）----
-  - RULE-SET,reject,REJECT
-  - RULE-SET,anti-ads,REJECT
+  - 规则集，拒绝，拒绝
+  - 规则集，反广告，拒绝
   # ---- 局域网 / 国内直连 ----
-  - GEOIP,LAN,DIRECT,no-resolve
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT
+  - GEOIP、局域网、直连、不解析
+  - GEOSITE,cn,直连
+  - GEOIP，中国，直连
   # ---- 其余走代理 ----
-  - MATCH,🚀 节点选择
+  - 匹配，🚀 节点选择
